@@ -1,0 +1,13 @@
+Client nhận chuỗi [Movie@3a1b2c3d, ...] vì code đang dùng:
+
+return movies.toString();
+
+toString() không chuyển List<Movie> thành JSON, mà chỉ biến danh sách object thành chuỗi text đại diện object trong Java.
+
+Nguyên nhân gốc rễ là phương thức getMovies() đang trả về String thay vì trả về List<Movie>.
+
+Cách đúng:
+
+public List<Movie> getMovies() {
+    return movies;
+}
